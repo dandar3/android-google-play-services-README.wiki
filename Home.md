@@ -1,1 +1,1 @@
-* [ProgGuard](../ProgGuard)
+* [ProgGuard](ProgGuard)
