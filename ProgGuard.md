@@ -1,4 +1,12 @@
-Although each Google Play Services library may come with it's own ProGuard config file, you may still encounter the errors below when builing your app APK.
+# WORK IN PROGRESS
+
+If you're using ProGuard, although each Google Play Services library may come with it's own config file, you will have to add the configuration below to your own app `/proguard-project.txt` to avoid errors listed below.
+
+<pre>
+# "can't find referenced class org.apache.http.*"
+# Copy "android-sdk\platforms\android-25\optional\org.apache.http.legacy.jar" to your "libs" folder or
+-dontwarn org.apache.http.**
+</pre>
 
 <pre>Proguard returned with error code 1. See console
 Warning: com.google.android.gms.internal.zzal: can't find superclass or interface org.apache.http.client.methods.HttpEntityEnclosingRequestBase
