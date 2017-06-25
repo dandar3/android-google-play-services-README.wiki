@@ -2,14 +2,17 @@
 
 If you're using ProGuard, although each Google Play Services library may come with it's own config file, you will have to add the configuration below to your own app `/proguard-project.txt` to avoid errors listed below.
 
+### 1. Google Play Services - Basement
 <pre>
-# "can't find referenced class org.apache.http.*"
-# Copy "android-sdk\platforms\android-25\optional\org.apache.http.legacy.jar" to your "libs" folder or
+# Copy "android-sdk\platforms\android-25\optional\org.apache.http.legacy.jar" to your "libs" folder
+# or add this rule:
 -dontwarn org.apache.http.**
+
+# Core Protocol Buffers:
+-dontwarn sun.misc.Unsafe
 </pre>
 
-<pre>Proguard returned with error code 1. See console
-Warning: com.google.android.gms.internal.zzal: can't find superclass or interface org.apache.http.client.methods.HttpEntityEnclosingRequestBase
+<pre>Warning: com.google.android.gms.internal.zzal: can't find superclass or interface org.apache.http.client.methods.HttpEntityEnclosingRequestBase
 Warning: com.google.android.gms.internal.zzad: can't find referenced class org.apache.http.Header
 Warning: com.google.android.gms.internal.zzad: can't find referenced class org.apache.http.Header
 Warning: com.google.android.gms.internal.zzad: can't find referenced class org.apache.http.HttpEntity
@@ -94,24 +97,9 @@ Warning: com.google.android.gms.internal.zzao: can't find referenced class org.a
 Warning: com.google.android.gms.internal.zzao: can't find referenced class org.apache.http.HttpResponse
 Warning: com.google.android.gms.internal.zzao: can't find referenced class org.apache.http.HttpEntity
 Warning: com.google.android.gms.internal.zzas: can't find referenced class android.net.http.AndroidHttpClient
-Warning: com.google.android.gms.internal.zzas: can't find referenced class android.net.http.AndroidHttpClient
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzc: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement$Event
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement$Param
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement$UserProperty
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.firebase.messaging.zzd: can't find referenced class com.google.android.gms.measurement.AppMeasurement
-Warning: com.google.protobuf.zze: can't find referenced class sun.misc.Unsafe
+Warning: com.google.android.gms.internal.zzas: can't find referenced class android.net.http.AndroidHttpClient</pre>
+
+<pre>Warning: com.google.protobuf.zze: can't find referenced class sun.misc.Unsafe
 Warning: com.google.protobuf.zze: can't find referenced class sun.misc.Unsafe
 Warning: com.google.protobuf.zze: can't find referenced class sun.misc.Unsafe
 Warning: com.google.protobuf.zze: can't find referenced class sun.misc.Unsafe
@@ -122,14 +110,4 @@ Warning: com.google.protobuf.zze$zzc: can't find referenced class sun.misc.Unsaf
 Warning: com.google.protobuf.zze$zzd: can't find referenced class sun.misc.Unsafe
 Warning: com.google.protobuf.zze$zzd: can't find referenced class sun.misc.Unsafe
 Warning: com.google.protobuf.zzf: can't find referenced class sun.misc.Unsafe
-Warning: com.google.protobuf.zzf: can't find referenced class sun.misc.Unsafe
-Warning: there were 111 unresolved references to classes or interfaces.
-         You may need to add missing library jars or update their versions.
-         If your code works fine without the missing classes, you can suppress
-         the warnings with '-dontwarn' options.
-         (http://proguard.sourceforge.net/manual/troubleshooting.html#unresolvedclass)
-Warning: there were 3 unresolved references to program class members.
-         Your input classes appear to be inconsistent.
-         You may need to recompile the code.
-         (http://proguard.sourceforge.net/manual/troubleshooting.html#unresolvedprogramclassmember)
-</pre>
+Warning: com.google.protobuf.zzf: can't find referenced class sun.misc.Unsafe</pre>
